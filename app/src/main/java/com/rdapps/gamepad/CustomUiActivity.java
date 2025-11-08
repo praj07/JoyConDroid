@@ -85,6 +85,15 @@ public class CustomUiActivity extends AppCompatActivity implements Callback<List
                 allUis.addAll(customUIDBHandler.getCustomUis());
             }
 
+            // Add hardcoded custom TAS UI
+            CustomUiItem customTasUi = new CustomUiItem();
+            customTasUi.setName("TAS UI (Custom)");
+            customTasUi.setUrl("https://praj07.github.io/JoyConDroidTASTheme/public/");
+            customTasUi.setType(PRO_CONTROLLER);
+            customTasUi.setVersion(1);
+            customTasUi.setAppVersion(56);
+            allUis.add(customTasUi);
+
             List<CustomUiItem> filtered = allUis.stream()
                     .filter(item -> item.getAppVersion() <= BuildConfig.VERSION_CODE)
                     .collect(Collectors.toList());
